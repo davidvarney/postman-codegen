@@ -1,10 +1,10 @@
 # Postman CodeGen
 
-## [Install/Setup](#install)
+## Install/Setup
 
 ### Clone the repo
 ```shell
-$ git clone git-repo-here
+$ git clone git@github.com:movehq/postman-codegen.git
 ```
 ### Install node dependencies
 ```shell
@@ -26,7 +26,7 @@ Not Linked
 ```shell
 $ ./cli.js -l php -v guzzle -f "./collections/mycollection.json"
 ```
-###### Unlink
+###### Unlink EX:
 First try this
 ```shell
 $ npm unlink
@@ -168,4 +168,5 @@ curl --location --request GET 'https://api.example.com/api/user/1' \
 - tests?
 - use inquirer for most/all yarg options?
 - incorporate postman environment files to auto-fill params
+- use dotenv for some of the options?
 

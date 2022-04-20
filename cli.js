@@ -7,7 +7,7 @@ const yargs = require("yargs"),
  * User Input
  */
 const options = yargs
-    .usage("Usage: -f <file> -a <apitoken> -l <language> -v <variant> --listlangs")
+    .usage("Usage: [-f <file> OR -a <apitoken>] -l <language> -v <variant> --listlangs")
     .option("file", { alias: "f", describe: "JSON file of the Postman collection. (Warning: Not to be used with --apitoken)", type: "string", default: false })
     .option("apitoken", { alias: "a", describe: "Used to access Postman collections. (Warning: Not to be used with --file)", type: "string", default: false })
     .option("language", { alias: "l", describe: "Option to pass to Postman CodeGen. EX: php", type: "string", default: false })
