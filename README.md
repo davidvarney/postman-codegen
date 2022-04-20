@@ -1,5 +1,7 @@
 # Postman CodeGen
 
+Generate code from a Postman Collection in different ways for different languages
+
 ## Install/Setup
 
 ### Clone the repo
