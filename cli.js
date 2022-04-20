@@ -18,9 +18,9 @@ const options = yargs
         // ...Also, make sure this is first here within check()
         if (argv.listlangs) {
             let langs = [];
-            codegen.getLanguageList().forEach(function (lang) {
+            codegen.getLanguageList().forEach((lang) => {
                 let variants = [];
-                lang.variants.forEach(function (variant) {
+                lang.variants.forEach((variant) => {
                     variants.push({name: variant.key});
                 });
                 variants.sort((a,b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0));
@@ -95,10 +95,10 @@ if (options.apitoken) {
         headers: {
             "X-Api-Key": options.apitoken
         }
-    }).then(function (response) {
+    }).then((response) => {
         // Let's create an array of objects from our response and sort them by name
         let collections = [];
-        response.data.collections.forEach(function (collection) {
+        response.data.collections.forEach((collection) => {
             collections.push({
                 name: collection.name,
                 value: collection.id
@@ -123,9 +123,9 @@ if (options.apitoken) {
                     headers: {
                         "X-Api-Key": options.apitoken
                     }
-                }).then(function (response) {
+                }).then((response) => {
                     myCollection = new Collection(response.data.collection);
-                    myCollection.items.each(function (item) {
+                    myCollection.items.each((item) => {
                         runCodeGen(item);
                     });
                 });
@@ -143,7 +143,7 @@ if (options.apitoken) {
 function runCodeGen(item) {
     // check if item is a group
     if (item.items !== undefined) {
-        item.items.each(function (item) {
+        item.items.each((item) => {
             runCodeGen(item);
         });
     }
@@ -151,7 +151,7 @@ function runCodeGen(item) {
     // Attempt to generate some guzzle code
     if (item.request !== undefined) {
         let filename = item.name.trim().replace(/\s+/g, '-').toLowerCase();
-        codegen.convert(language, variant, item.request, codegenOptions, function (error, snippet) {
+        codegen.convert(language, variant, item.request, codegenOptions, (error, snippet) => {
             if (error) {
                 console.log("Code Conversion Error: ");
                 console.log(error);
@@ -165,7 +165,7 @@ function runCodeGen(item) {
             console.log('=========================================');
 
             // Create File
-            fs.writeFile('./output/' + filename, snippet, function (error) {
+            fs.writeFile('./output/' + filename, snippet, (error) => {
                 if (error) {
                     console.log("Write File Error: ");
                     console.log(error);
