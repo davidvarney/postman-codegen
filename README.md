@@ -1,6 +1,8 @@
 # Postman CodeGen
 
-Generate code from a Postman Collection in different ways for different languages
+Generate code from a Postman Collection in different ways for different languages.
+
+This tool came from a need to quickly generate Guzzle code from a given Postman Collection for research related purposes. However, Guzzle is/was not available within the Postman app at the time I needed it and is/was only available via the Postman Labs code generator node package.
 
 ## Install/Setup
 
@@ -55,7 +57,7 @@ $ codegen -l php -v guzzle -f "./collections/path/to/file.json"
 There's an Okta Postman collection provided to serve as a sort of example collection.
 That can be found in the `collections` dir found in the root of the project
 ```shell
-postman-codegen/ $ ls -ls collections
+postman-codegen/ $ ls -la collections
 drwxr-xr-x   3 user  group     96 Apr 15 13:50 .
 drwxr-xr-x  13 user  group    416 Apr 20 14:59 ..
 -rw-r--r--   1 user  group  32620 Apr 15 13:43 Authentication-Okta-API.postman_collection.json
@@ -72,7 +74,7 @@ $ codegen -l nodejs -v axios -a POSTMAN-API-TOKEN-HERE
 ```
 Upon running this with an api token you will be presented with a list of your associated Postman Collections
 #### Postman API Info
-You can go to the following to find out more about obtaining a Postman API token...
+You can go to the following links to find out more about obtaining a Postman API token...
 
 - [Postman API](https://learning.postman.com/docs/developer/intro-api/)
 - [Obtain Postman API Key](https://learning.postman.com/docs/developer/intro-api/#generating-a-postman-api-key)
